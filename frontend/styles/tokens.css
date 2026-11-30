@@ -1,0 +1,96 @@
+/*
+ * Noir seafoam v2 design tokens.
+ * Source: the design reference in Linear (INIT-portfolio-ui) and the prototype tokens.md.
+ *
+ * Dark is the default. next-themes sets data-theme="light" | "dark" on <html>.
+ * Before hydration (or without JS) the prefers-color-scheme block picks the right palette.
+ * Components use these variables (directly or through the Tailwind theme), never literal colours.
+ */
+:root {
+  /* layout */
+  --dock-w: 80px;
+  --tab-h: 64px;
+  --chamfer-sm: 10px;
+  --chamfer: 14px;
+  --chamfer-lg: 22px;
+  --radius: 3px;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* palette: dark */
+  --ground: #0e0d0b;
+  --side: #090807;
+  --surface: #171510;
+  --raise: #221f18;
+  --inset: #12100d;
+  --text: #f2ecdd;
+  --muted: #b9b09d;
+  --line: #2f2b24;
+  --line-strong: #5e5847;
+  --sea: #8ed6bc;
+  --sea-ink: #07120e;
+  --sea-text: #8ed6bc;
+  --gold: #e3be6b;
+  --gold-text: #e3be6b;
+  --focus: #e3be6b;
+  --tile: #221f18;
+  --scrim: rgba(6, 5, 4, 0.66);
+  --shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
+
+  /* cover cards: fixed light-on-dark in both themes */
+  --cover-fg: #f6f1e4;
+  --cover-sea: #8ed6bc;
+  --cover-gold: #e3be6b;
+  --cover-floor: #0a0806;
+
+  /* QR: dark modules on white in both themes */
+  --qr-fg: #0b1118;
+  --qr-bg: #ffffff;
+
+  color-scheme: dark;
+}
+
+:root[data-theme='light'] {
+  --ground: #ede6d3;
+  --side: #e2d9c0;
+  --surface: #f8f3e5;
+  --raise: #e6ddc6;
+  --inset: #f1ead8;
+  --text: #16130e;
+  --muted: #53483a;
+  --line: #cdc2a5;
+  --line-strong: #857a62;
+  --sea: #86d2b6;
+  --sea-ink: #0a1a14;
+  --sea-text: #1b6a53;
+  --gold: #b8902f;
+  --gold-text: #7a580c;
+  --focus: #16130e;
+  --tile: #f8f3e5;
+  --scrim: rgba(22, 19, 14, 0.5);
+  --shadow: 0 20px 60px rgba(40, 30, 10, 0.28);
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) {
+    --ground: #ede6d3;
+    --side: #e2d9c0;
+    --surface: #f8f3e5;
+    --raise: #e6ddc6;
+    --inset: #f1ead8;
+    --text: #16130e;
+    --muted: #53483a;
+    --line: #cdc2a5;
+    --line-strong: #857a62;
+    --sea: #86d2b6;
+    --sea-ink: #0a1a14;
+    --sea-text: #1b6a53;
+    --gold: #b8902f;
+    --gold-text: #7a580c;
+    --focus: #16130e;
+    --tile: #f8f3e5;
+    --scrim: rgba(22, 19, 14, 0.5);
+    --shadow: 0 20px 60px rgba(40, 30, 10, 0.28);
+    color-scheme: light;
+  }
+}
