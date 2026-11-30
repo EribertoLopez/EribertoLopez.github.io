@@ -15,6 +15,6 @@ export default function ProjectsIndex({ projects }: { projects: Project[] }) {
 }
 
 export const getStaticProps = async () => {
-  const projects = getAllProjects(['title', 'date', 'slug', 'excerpt', 'isPublished']).filter((p) => p.isPublished === true)
+  const projects = getAllProjects(['title', 'date', 'slug', 'excerpt', 'isPublished']).filter((p) => (p.isPublished as unknown) === true)
   return { props: { projects } }
 }

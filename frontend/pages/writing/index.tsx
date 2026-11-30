@@ -15,6 +15,6 @@ export default function WritingIndex({ posts }: { posts: Post[] }) {
 }
 
 export const getStaticProps = async () => {
-  const posts = getAllPosts(['title', 'date', 'slug', 'excerpt', 'isPublished']).filter((p) => p.isPublished === true)
+  const posts = getAllPosts(['title', 'date', 'slug', 'excerpt', 'isPublished']).filter((p) => (p.isPublished as unknown) === true)
   return { props: { posts } }
 }
