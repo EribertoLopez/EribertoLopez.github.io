@@ -3,12 +3,7 @@ import { Github, Twitter, Linkedin, Mail, X, Download } from 'lucide-react';
 import Link from 'next/link';
 import { MYEMAIL, MYGITHUB, MYLINKEDIN, MYTWITTER, Sections, themes } from '../lib/ConfigUtils';
 import Head from 'next/head';
-import Container from './container';
-import Layout from './layout';
-import styles from './Header.module.css';
-import ContentArea from './ContentArea';
 import resumeData from '../lib/resumeConfig';
-import SidebarLayout from './SidebarLayout';
 import resumeStyles from './Resume.module.css';
 
 type Skill = {
