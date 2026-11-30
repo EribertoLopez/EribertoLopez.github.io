@@ -69,6 +69,85 @@
   }
 }
 
+/* ---------- phone bottom bar (below 1024px) ---------- */
+.bar {
+  position: fixed;
+  z-index: 40;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--side);
+  border-top: 1px solid var(--line);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.barList {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  height: var(--tab-h);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.barList > li {
+  display: contents;
+}
+.barItem {
+  position: relative;
+  appearance: none;
+  min-width: 44px;
+  min-height: 44px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 6px 2px 4px;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: 600 12px/1 var(--font-text), sans-serif;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  cursor: pointer;
+}
+.barItem:hover {
+  color: var(--text);
+}
+.barItem:focus-visible {
+  outline-offset: -3px;
+}
+.barIcon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 28px;
+}
+.barItem[aria-current='page'] {
+  color: var(--text);
+  font-weight: 800;
+}
+/* indicator bar along the top edge */
+.barItem[aria-current='page']::before {
+  content: '';
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  top: 0;
+  height: 4px;
+  background: var(--sea);
+}
+/* filled, chamfered icon chip */
+.barItem[aria-current='page'] .barIcon {
+  background: var(--sea);
+  color: var(--sea-ink);
+  clip-path: polygon(0 0, calc(100% - 7px) 0, 100% 7px, 100% 100%, 0 100%);
+}
+
+/* room for the bar so content never sits under it */
+.stage {
+  padding-bottom: calc(var(--tab-h) + env(safe-area-inset-bottom));
+}
+
 /* ---------- desktop icon dock (1024px and up) ---------- */
 .dock {
   display: none;
@@ -77,6 +156,10 @@
 @media (min-width: 1024px) {
   .stage {
     margin-left: var(--dock-w);
+    padding-bottom: 0;
+  }
+  .bar {
+    display: none;
   }
 
   .dock {

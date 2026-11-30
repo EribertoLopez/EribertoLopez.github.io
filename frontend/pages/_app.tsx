@@ -1,4 +1,5 @@
 import { AppProps } from 'next/app'
+import Head from 'next/head'
 import '../styles/index.css'
 import ChatWidget from '../components/ChatWidget'
 import { ThemeProvider } from '../providers/theme-provider'
@@ -8,6 +9,10 @@ import AppShell from '../components/shell/AppShell'
 export default function MyApp({ Component, pageProps }: AppProps) {
   return (
     <>
+      <Head>
+        {/* viewport-fit=cover lets the bottom bar respect the phone safe-area inset */}
+        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+      </Head>
       {/* Pages Router: expose the next/font families as CSS variables on :root so every element (and portals) can use them. */}
       <style jsx global>{`
         :root {
@@ -20,7 +25,7 @@ export default function MyApp({ Component, pageProps }: AppProps) {
         <AppShell>
           <Component {...pageProps} />
         </AppShell>
-        <ChatWidget />
+        <ChatWidget showLauncher={false} />
       </ThemeProvider>
     </>
   )
