@@ -1,0 +1,33 @@
+import { ReactNode } from 'react'
+import ThemeToggle from './ThemeToggle'
+import styles from './ViewHead.module.css'
+
+type Props = {
+  /** Two-digit view number shown in gold, e.g. "02". */
+  number: string
+  title: string
+  description?: ReactNode
+}
+
+/**
+ * The heading every view starts with. The h1 takes focus after client-side navigation
+ * (see AppShell). On phones the theme toggle sits here, since the bottom bar has no room for it.
+ */
+export default function ViewHead({ number, title, description }: Props) {
+  return (
+    <header className={styles.head}>
+      <span className={styles.num} aria-hidden="true">
+        {number}
+      </span>
+      <div className={styles.titles}>
+        <h1 className={styles.title} tabIndex={-1} data-view-heading>
+          {title}
+        </h1>
+        {description ? <p className={styles.desc}>{description}</p> : null}
+      </div>
+      <div className={styles.toggle}>
+        <ThemeToggle />
+      </div>
+    </header>
+  )
+}
