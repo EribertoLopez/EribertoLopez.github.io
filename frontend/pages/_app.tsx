@@ -3,6 +3,7 @@ import '../styles/index.css'
 import ChatWidget from '../components/ChatWidget'
 import { ThemeProvider } from '../providers/theme-provider'
 import { archivo, geistMono } from '../lib/fonts'
+import AppShell from '../components/shell/AppShell'
 
 export default function MyApp({ Component, pageProps }: AppProps) {
   return (
@@ -16,7 +17,9 @@ export default function MyApp({ Component, pageProps }: AppProps) {
         }
       `}</style>
       <ThemeProvider attribute="data-theme" defaultTheme="system" enableSystem storageKey="theme" disableTransitionOnChange>
-        <Component {...pageProps} />
+        <AppShell>
+          <Component {...pageProps} />
+        </AppShell>
         <ChatWidget />
       </ThemeProvider>
     </>
