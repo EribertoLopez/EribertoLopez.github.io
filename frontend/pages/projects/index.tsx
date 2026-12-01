@@ -1,20 +1,48 @@
 import View from '../../components/shell/View'
 import ViewHead from '../../components/shell/ViewHead'
-import EntryList from '../../components/EntryList'
+import CoverRail, { RAIL_HINT, RailCard } from '../../components/rail/CoverRail'
+import railView from '../../components/rail/RailView.module.css'
 import { getAllProjects } from '../../lib/api'
+import { firstSentence } from '../../lib/cards'
 import type Project from '../../types/project'
 
-// Interim list inside the new shell. The card rail comes in P-ROB-45.
-export default function ProjectsIndex({ projects }: { projects: Project[] }) {
+// Shown after the published projects: the dashed "On the bench / Coming soon" tile from the design.
+const BENCH: RailCard = {
+  key: 'on-the-bench',
+  title: 'On the bench',
+  tag: 'On the bench',
+  caption: 'Something new is on the bench.',
+  variant: 'bench',
+}
+
+export default function ProjectsIndex({ cards }: { cards: RailCard[] }) {
   return (
     <View title="Projects">
-      <ViewHead number="03" title="Projects" description="Things made away from the keyboard." />
-      <EntryList entries={projects} basePath="/projects" />
+      <div className={railView.screen}>
+        <ViewHead
+          number="03"
+          title="Projects"
+          description="Things made away from the keyboard, and one thing still on the bench."
+          hint={RAIL_HINT}
+        />
+        <CoverRail cards={cards} label="Projects" />
+      </div>
     </View>
   )
 }
 
 export const getStaticProps = async () => {
-  const projects = getAllProjects(['title', 'date', 'slug', 'excerpt', 'isPublished']).filter((p) => (p.isPublished as unknown) === true)
-  return { props: { projects } }
+  const projects = getAllProjects(['title', 'date', 'slug', 'excerpt', 'isPublished', 'tag', 'cardTitle', 'cardCaption', 'cardImage', 'coverImage']).filter(
+    (p) => (p.isPublished as unknown) === true
+  ) as unknown as Project[]
+  const cards: RailCard[] = projects.map((p) => ({
+    key: p.slug,
+    title: p.cardTitle || p.title,
+    tag: p.tag || 'Project',
+    caption: p.cardCaption || firstSentence(p.excerpt),
+    href: `/projects/${p.slug}`,
+    image: p.cardImage || p.coverImage,
+    cta: 'Open',
+  }))
+  return { props: { cards: [...cards, BENCH] } }
 }
