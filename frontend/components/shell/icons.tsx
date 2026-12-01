@@ -71,3 +71,9 @@ export const MoonIcon = (p: IconProps) => (
     <path d="M19.5 14.5A7.5 7.5 0 0 1 9.5 4.5a7.5 7.5 0 1 0 10 10Z" />
   </svg>
 )
+
+export const CloseIcon = (p: IconProps) => (
+  <svg {...base} strokeLinecap="square" {...p}>
+    <path d="M5.5 5.5l13 13M18.5 5.5l-13 13" />
+  </svg>
+)

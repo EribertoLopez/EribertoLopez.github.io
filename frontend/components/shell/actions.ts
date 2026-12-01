@@ -1,9 +1,9 @@
 // Shell actions shared by the dock and the bottom bar.
-// Ask my AI (P-ROB-47) and Share mode (P-ROB-48) will replace these with their own sheets.
+// Share mode (P-ROB-48) will replace shareSite with its own sheet.
 
 export const OPEN_CHAT_EVENT = 'portfolio:open-chat'
 
-/** Opens the existing chat widget. */
+/** Opens Ask my AI (components/ask/AskPanel). Anything on the page can call it, such as a landing button. */
 export function openChat() {
   window.dispatchEvent(new Event(OPEN_CHAT_EVENT))
 }
