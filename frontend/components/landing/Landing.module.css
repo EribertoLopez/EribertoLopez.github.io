@@ -222,6 +222,9 @@
     font-stretch: 62%;
     text-transform: uppercase;
     font-size: 24.6cqw;
+    /* tablets in portrait: keep LOPEZ inside the band's height */
+    font-size: min(24.6cqw, 16vh);
+    font-size: min(24.6cqw, 16dvh);
     line-height: 0.78;
     white-space: nowrap;
   }
@@ -297,9 +300,11 @@
   .cap .line {
     margin-top: 4px;
   }
-  .nameA,
-  .nameB span {
+  .nameA {
     font-size: 22cqw;
+  }
+  .nameB span {
+    font-size: min(22cqw, 16dvh);
   }
   .save {
     min-height: 56px;
