@@ -1,0 +1,115 @@
+{
+  "$comment": "Structured résumé for /resume (P-ROB-46). Facts come from content/_resumes/eriberto-lopez-resume-01-25-26.md. Inline marks: **bold** and {{figure}} (a real number, shown in gold). Wording of summary, intro and bullets is a draft for Eri to approve (ROB-160).",
+  "name": "Eriberto Lopez",
+  "role": "Software engineer",
+  "summary": "Lead Engineer at the Hispanic Scholarship Fund, building AI systems. My path ran from a biology lab through lab automation and cloud software to leading AI work.",
+  "intro": "A decade across synthetic biology, lab automation, cloud platforms and applied AI.",
+  "photo": {
+    "src": "/assets/portrait/eri.jpg",
+    "alt": "Eri smiling at the camera, a close portrait",
+    "width": 900,
+    "height": 873
+  },
+  "links": {
+    "email": "eribertolopez3@gmail.com",
+    "linkedin": "https://linkedin.com/in/eribertolopez",
+    "github": "https://github.com/EribertoLopez",
+    "pdf": "/assets/resumes/Eriberto_Lopez_Resume.pdf",
+    "vcard": "/eriberto-lopez.vcf"
+  },
+  "experience": [
+    {
+      "role": "Lead Engineer",
+      "company": "Hispanic Scholarship Fund",
+      "context": "Los Angeles",
+      "start": "2025-01",
+      "end": null,
+      "bullets": [
+        "Built **AI document verification** on AWS Bedrock and Textract, serving about {{150,000 users}}.",
+        "Removed manual document review, saving {{$80K+ a year}} in seasonal hiring and training.",
+        "Built the **SMS and voice broadcast system**, reaching {{200k+ recipients}} per campaign.",
+        "Its delivery insights helped cut message failure rates from {{24% to 8%}}.",
+        "Shipped **Fund-A-Scholar** crowdfunding, which raised {{$71,849}} in its first 3 months."
+      ]
+    },
+    {
+      "role": "Software Engineering Manager",
+      "company": "Strateos",
+      "context": "Robotic cloud lab",
+      "start": "2019-08",
+      "end": "2024-10",
+      "bullets": [
+        "Roles held: Software Engineer III, Senior Software Engineer, Software Engineering Manager.",
+        "Led a team of {{5}} developers building a distributed workflow engine.",
+        "Made the workflow builder load {{53% faster}} by moving its React components to MobX.",
+        "Raised cloud-lab sample throughput {{64x}} by tuning computer vision and robot commands.",
+        "Cut hands-on quality-control time by {{50%}} with Python software that finds cell clusters in flow cytometry data.",
+        "Curated the open-source **Autoprotocol** scientific intent schemas."
+      ]
+    },
+    {
+      "role": "Research Scientist / Engineer II",
+      "company": "University of Washington, Klavins Lab",
+      "context": "DARPA SD2",
+      "start": "2017-07",
+      "end": "2019-08",
+      "bullets": [
+        "Let **DARPA SD2** teams design, build and test genetic CRISPR systems remotely.",
+        "Built a Python ETL client that moved remote-lab data to the Texas Advanced Computing Center's HPC systems.",
+        "Connected lab devices to the Aquarium web app (Ruby on Rails, Angular) and AWS.",
+        "Mentored undergraduate research assistants in lab work and software."
+      ]
+    },
+    {
+      "role": "Associate Scientist",
+      "company": "Matrix Genetics",
+      "context": "Synthetic biology",
+      "start": "2014-07",
+      "end": "2017-08",
+      "bullets": [
+        "Engineered photosynthetic pathways in cyanobacteria to produce high-value metabolites.",
+        "Built genetic and molecular tools for cyanobacteria with Reliance Industries.",
+        "Maintained the Java software that ran multi-day bioreactor experiments.",
+        "Contributed to bioreactor hardware and measurement automation."
+      ]
+    },
+    {
+      "role": "Research Assistant",
+      "company": "University of Washington, Cattolico Lab",
+      "context": "Biofuel research",
+      "start": "2013-08",
+      "end": "2014-07",
+      "bullets": [
+        "Developed a high-throughput flow cytometry method to measure lipid content in living algae.",
+        "Characterized algal cell cycles and lipid composition under changing growth conditions."
+      ]
+    }
+  ],
+  "skills": [
+    { "group": "Languages", "items": ["Python", "TypeScript", "Java"] },
+    { "group": "Backend", "items": ["FastAPI", "Flask", "Spring Boot", "PostgreSQL"] },
+    { "group": "Frontend", "items": ["React", "Next.js"] },
+    { "group": "Cloud", "items": ["AWS (ECS, EKS, Lambda, Bedrock)", "CDK", "Terraform", "Docker"] },
+    { "group": "AI", "items": ["LangChain", "AWS Bedrock", "Multi-agent systems"] },
+    { "group": "Delivery", "items": ["GitHub Actions", "ArgoCD", "Helm"] }
+  ],
+  "education": [
+    { "degree": "M.S. Computer Science", "school": "Georgia Institute of Technology", "year": "2024" },
+    { "degree": "B.S. Biology", "school": "Gonzaga University", "year": "2013" }
+  ],
+  "publications": [
+    {
+      "title": "Aquarium: open-source laboratory software for design, execution, and data management",
+      "venue": "Synthetic Biology",
+      "date": "2021-01",
+      "url": "https://academic.oup.com/synbio/article/6/1/ysab006/6124325"
+    },
+    {
+      "title": "Automated design of thousands of non-repetitive parts for engineering stable genetic systems",
+      "venue": "Nature Biotechnology",
+      "date": "2020-07",
+      "url": "https://www.nature.com/articles/s41587-020-0584-2"
+    }
+  ],
+  "outside": "Synthetic and computational biology, laser cutters, photography, acrylic pour painting, automation and multi-agent AI."
+}
