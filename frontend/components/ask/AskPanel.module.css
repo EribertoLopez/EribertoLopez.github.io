@@ -1,0 +1,345 @@
+/* Ask my AI: pull-up sheet on phones.
+   Colours come only from the tokens in styles/tokens.css. */
+
+.scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: var(--scrim);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s var(--ease);
+}
+.scrim[data-open] {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.panel {
+  position: fixed;
+  z-index: 60;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: min(88dvh, 740px);
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--line-strong);
+  border-bottom: 0;
+  border-radius: var(--radius) var(--radius) 0 0;
+  box-shadow: var(--shadow);
+  transform: translateY(104%);
+  visibility: hidden;
+  transition: transform 0.3s var(--ease), visibility 0s linear 0.3s;
+}
+.panel[data-open] {
+  transform: none;
+  visibility: visible;
+  transition: transform 0.3s var(--ease), visibility 0s;
+}
+
+/* drag handle: a 44px-tall button */
+.grip {
+  appearance: none;
+  flex: none;
+  width: 100%;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: grab;
+  touch-action: none;
+}
+.grip span {
+  width: 56px;
+  height: 4px;
+  background: var(--line-strong);
+}
+.grip:focus-visible {
+  outline-offset: -3px;
+}
+
+.head {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 52px;
+  padding-left: 16px;
+  background: var(--raise);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-family: var(--font-display), sans-serif;
+  font-weight: 900;
+  font-stretch: 70%;
+  text-transform: uppercase;
+  font-size: 24px;
+  line-height: 1;
+}
+.title svg {
+  color: var(--sea-text);
+}
+.title:focus {
+  outline: none;
+}
+.title:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+.headActions {
+  display: flex;
+  align-items: center;
+}
+.clear {
+  appearance: none;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: 500 12px/1 var(--font-mono), monospace;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.clear:hover {
+  color: var(--text);
+}
+.ctl {
+  appearance: none;
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: none;
+  color: var(--text);
+  cursor: pointer;
+}
+.ctl:hover {
+  color: var(--sea-text);
+}
+.clear:focus-visible,
+.ctl:focus-visible {
+  outline-offset: -3px;
+}
+
+.thread {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.msg {
+  margin: 0;
+  max-width: 92%;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  font-size: 16.5px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.ai {
+  align-self: flex-start;
+  background: var(--inset);
+}
+.me {
+  align-self: flex-end;
+  background: var(--sea);
+  border-color: var(--sea);
+  color: var(--sea-ink);
+  font-weight: 600;
+}
+
+/* assistant answers are markdown */
+.md > * + * {
+  margin-top: 10px;
+}
+.md p,
+.md ul,
+.md ol {
+  margin-bottom: 0;
+}
+.md ul,
+.md ol {
+  padding-left: 20px;
+}
+.md ul {
+  list-style: square;
+}
+.md ol {
+  list-style: decimal;
+}
+.md strong {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--gold-text);
+}
+.md a {
+  color: var(--sea-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.md code {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.9em;
+}
+
+.thinking {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted);
+}
+.dots {
+  display: inline-flex;
+  gap: 4px;
+}
+.dots span {
+  width: 6px;
+  height: 6px;
+  background: var(--sea-text);
+  animation: blink 1.2s infinite ease-in-out both;
+}
+.dots span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.dots span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+@keyframes blink {
+  0%,
+  80%,
+  100% {
+    opacity: 0.25;
+  }
+  40% {
+    opacity: 1;
+  }
+}
+
+.error {
+  margin: 0;
+  align-self: flex-start;
+  max-width: 92%;
+  padding: 10px 14px;
+  border-left: 3px solid var(--gold-text);
+  background: var(--raise);
+  font-size: 15px;
+}
+
+.chipsLabel {
+  margin: 4px 0 -4px;
+  font: 500 12px/1 var(--font-mono), monospace;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.chip {
+  appearance: none;
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: 22px;
+  background: var(--raise);
+  color: var(--text);
+  font: 500 15.5px/1.2 var(--font-text), sans-serif;
+  text-align: left;
+  cursor: pointer;
+}
+.chip:hover {
+  border-color: var(--sea-text);
+  color: var(--sea-text);
+}
+.chip[aria-disabled] {
+  cursor: progress;
+}
+
+.composerWrap {
+  flex: none;
+  padding: 12px 16px calc(14px + env(safe-area-inset-bottom));
+  background: var(--raise);
+  border-top: 1px solid var(--line);
+}
+.composer {
+  display: flex;
+  gap: 8px;
+}
+.composer input {
+  flex: 1;
+  min-width: 0;
+  min-height: 48px;
+  padding: 0 14px;
+  background: var(--inset);
+  color: var(--text);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  font: 400 17px var(--font-text), sans-serif;
+}
+.composer input::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+.composer input:focus-visible {
+  outline-offset: 1px;
+}
+.send {
+  appearance: none;
+  flex: none;
+  min-width: 84px;
+  min-height: 48px;
+  padding: 0 16px;
+  border: 0;
+  background: var(--sea);
+  color: var(--sea-ink);
+  font: 700 16px/1 var(--font-text), sans-serif;
+  cursor: pointer;
+  clip-path: polygon(0 0, calc(100% - var(--chamfer-sm)) 0, 100% var(--chamfer-sm), 100% 100%, 0 100%);
+}
+.send:hover {
+  filter: brightness(1.06);
+}
+.send[aria-disabled] {
+  cursor: default;
+  filter: none;
+}
+/* clip-path hides an outside outline, so the ring goes inside */
+.send:focus-visible {
+  outline: 3px solid var(--sea-ink);
+  outline-offset: -6px;
+}
+.disclaimer {
+  margin: 8px 0 0;
+  font-size: 14px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
