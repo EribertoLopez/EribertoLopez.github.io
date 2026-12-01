@@ -236,3 +236,13 @@
     height: calc(100vh - 100px);
   }
 }
+
+/* Keep the chat above the app shell's bottom bar (below 1024px). Ask my AI (P-ROB-47) replaces this widget. */
+@media (max-width: 1023.98px) {
+  .container {
+    bottom: calc(var(--tab-h) + env(safe-area-inset-bottom) + 16px);
+  }
+  .chatPanel {
+    max-height: calc(100dvh - var(--tab-h) - env(safe-area-inset-bottom) - 48px);
+  }
+}

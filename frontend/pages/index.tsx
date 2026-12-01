@@ -1,112 +1,43 @@
-import { useState, useCallback } from 'react'
-import { themes, Sections } from '../lib/ConfigUtils'
-import SidebarLayout from '../components/SidebarLayout'
-import Post from '../types/post'
-import Project from '../types/project'
-import { getAllPosts, getAllProjects, getAllResumes } from '../lib/api'
-import Intro from '../components/intro'
-import HeroProject from '../components/hero-project'
-import ResumeHero from '../components/hero-resume'
+import Link from 'next/link'
+import View, { SITE_NAME } from '../components/shell/View'
+import ThemeToggle from '../components/shell/ThemeToggle'
 
-type Props = {
-  allPosts: Post[]
-  allResumes: Post[],
-  allProjects: Project[]
-}
+// Interim home inside the new shell. The one-screen landing is P-ROB-44.
+const LINKS = [
+  { href: '/writing', label: 'Writing' },
+  { href: '/projects', label: 'Projects' },
+  { href: '/resume', label: 'Résumé' },
+]
 
-const Content = ({ currentTheme, allPosts, allResumes, allProjects }: { currentTheme: Sections, allPosts: Post[], allResumes: Post[], allProjects: Project[] }) =>  {
-  const heroProj = allProjects[0]
-  const heroResume = allResumes[0]
-  const heroPost = allPosts[0]
-  const description: string = "I\'m Eri Lopez welcome 👋. My interests are software development, synthetic & computational biology, laser cutters, photography, acrylic pour painting, and automation. I hope you find something helpful or inspiring. "
-
+export default function Index() {
   return (
-    <div>
-        <Intro currentTheme={currentTheme} currentThemeIntro={description} />
-        <HeroProject // testing only - doesn't create the  link path to the resource, b/c its tied to the currentTheme
-          key={heroPost.slug}
-          title={heroPost.title}
-          coverImage={heroPost.coverImage}
-          // coverImage={heroPost.coverImage}
-          date={heroPost.date}
-          author={heroPost.author}
-          slug={heroPost.slug}
-          excerpt={heroPost.excerpt}
-          currentTheme={Sections.Posts} // can hardcode the currentTheme to render post from other section and create the correct links
-        />
-        <HeroProject // testing only - doesn't create the  link path to the resource, b/c its tied to the currentTheme
-          key={heroProj.slug}
-          title={heroProj.title}
-          coverImage={heroProj.coverImage}
-          // coverImage={heroPost.coverImage}
-          date={heroProj.date}
-          author={heroProj.author}
-          slug={heroProj.slug}
-          excerpt={heroProj.excerpt}
-          currentTheme={Sections.Projects} // can hardcode the currentTheme to render post from other section and create the correct links
-        />
-        <ResumeHero // testing only - doesn't create the  link path to the resource, b/c its tied to the currentTheme
-          key={heroResume.slug}
-          title={heroResume.title}
-          coverImage={heroResume.coverImage}
-          // coverImage={heroPost.coverImage}
-          date={heroResume.date}
-          author={heroResume.author}
-          slug={heroResume.slug}
-          // slug={heroResume.slug}
-          excerpt={heroResume.excerpt}
-          currentTheme={Sections.Resume} // can hardcode the currentTheme to render post from other section and create the correct links
-        />
-    </div>
-  );
-}
-
-
-
-export default function Index({ allPosts, allResumes, allProjects }: Props) {
-
-  return (
-    <SidebarLayout
-      headTitle={`Home | Eriberto Lopez`}
-      currentTheme={Sections.Home}
-      onThemeChange={() => {}}
-      contentImage={undefined} // TODO: fix :(
-    >
-      <Content currentTheme={Sections.Home} allPosts={allPosts} allResumes={allResumes} allProjects={allProjects}/>
-    </SidebarLayout>
+    <View title={SITE_NAME}>
+      <div className="flex items-start justify-between gap-4">
+        <h1 tabIndex={-1} data-view-heading className="display text-[clamp(56px,17vw,140px)] focus:outline-none focus-visible:outline">
+          {SITE_NAME}
+        </h1>
+        <div className="lg:hidden">
+          <ThemeToggle />
+        </div>
+      </div>
+      <div className="mt-4 border-t-4 border-sea pt-4">
+        <p className="text-[clamp(18px,4vw,26px)] font-black uppercase leading-none [font-stretch:75%]">
+          Software engineer<span className="text-sea-text"> · AI &amp; cloud</span>
+        </p>
+        <p className="mt-2 text-xl">I turn messy processes into systems that just work.</p>
+      </div>
+      <ul className="mt-8 grid gap-3 sm:grid-cols-3">
+        {LINKS.map((l) => (
+          <li key={l.href}>
+            <Link
+              href={l.href}
+              className="chamfer-sm flex min-h-[56px] items-center justify-between bg-raise px-4 text-lg font-bold no-underline shadow-[inset_0_0_0_1px_var(--line-strong)] hover:bg-line"
+            >
+              {l.label} <span aria-hidden="true">→</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </View>
   )
 }
-
-export const getStaticProps = async () => {
-  const allPosts = getAllPosts([
-    'title',
-    'date',
-    'slug',
-    'author',
-    'coverImage',
-    'excerpt',
-    'isPublished',
-  ])
-  const allResumes = getAllResumes([
-    'title',
-    'date',
-    'slug',
-    'author',
-    'coverImage',
-    'excerpt',
-    'isPublished',
-  ])
-  const allProjects = getAllProjects([
-    'title',
-    'date',
-    'slug',
-    'author',
-    'coverImage',
-    'excerpt',
-    'isPublished',
-  ])
-  return {
-    props: { allPosts, allResumes, allProjects },
-  }
-}
-// Updated

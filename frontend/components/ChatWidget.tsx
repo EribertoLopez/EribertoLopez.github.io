@@ -4,6 +4,7 @@ import ChatButton from "./ChatButton";
 import ChatMessage from "./ChatMessage";
 import ChatInput from "./ChatInput";
 import styles from "./ChatWidget.module.css";
+import { OPEN_CHAT_EVENT } from "./shell/actions";
 
 interface Message {
   role: "user" | "assistant";
@@ -33,7 +34,12 @@ function saveMessages(messages: Message[]) {
   } catch {}
 }
 
-export default function ChatWidget() {
+type ChatWidgetProps = {
+  /** Show the floating launcher button. The app shell hides it because its Ask button opens the chat. */
+  showLauncher?: boolean;
+};
+
+export default function ChatWidget({ showLauncher = true }: ChatWidgetProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState<Message[]>([
     {
@@ -66,6 +72,13 @@ export default function ChatWidget() {
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages]);
+
+  // The shell's Ask buttons open the chat through a window event.
+  useEffect(() => {
+    const open = () => setIsOpen(true);
+    window.addEventListener(OPEN_CHAT_EVENT, open);
+    return () => window.removeEventListener(OPEN_CHAT_EVENT, open);
+  }, []);
 
   // Keyboard shortcuts
   useEffect(() => {
@@ -194,7 +207,7 @@ export default function ChatWidget() {
         </div>
       )}
 
-      <ChatButton isOpen={isOpen} onClick={() => setIsOpen(!isOpen)} />
+      {(showLauncher || isOpen) && <ChatButton isOpen={isOpen} onClick={() => setIsOpen(!isOpen)} />}
     </div>
   );
 }
