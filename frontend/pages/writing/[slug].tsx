@@ -25,8 +25,8 @@ export async function getStaticProps({ params }: { params: { slug: string } }) {
   return { props: { post: { ...post, content } } }
 }
 
-// Every post keeps a page (as /latest/<slug> did), published or not.
+// Only published posts get a page. Drafts (isPublished: false, e.g. the Next.js starter posts) are not exported (ROB-160).
 export async function getStaticPaths() {
-  const posts = getAllPosts(['slug'])
+  const posts = getAllPosts(['slug', 'isPublished']).filter((p) => (p.isPublished as unknown) === true)
   return { paths: posts.map((p) => ({ params: { slug: p.slug } })), fallback: false }
 }
