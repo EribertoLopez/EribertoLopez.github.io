@@ -1,0 +1,11 @@
+/* On desktop the Writing and Projects views fill one screen so the rail can use the whole height. */
+@media (min-width: 1024px) {
+  .screen {
+    display: flex;
+    flex-direction: column;
+    /* the view's own padding is 24px top and 32px bottom at this size */
+    height: calc(100vh - 56px);
+    height: calc(100dvh - 56px);
+    min-height: 520px;
+  }
+}

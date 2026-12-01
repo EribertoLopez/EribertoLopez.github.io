@@ -7,13 +7,15 @@ type Props = {
   number: string
   title: string
   description?: ReactNode
+  /** Short mono hint on the right, wide desktop only (e.g. how to use the card rail). */
+  hint?: ReactNode
 }
 
 /**
  * The heading every view starts with. The h1 takes focus after client-side navigation
  * (see AppShell). On phones the theme toggle sits here, since the bottom bar has no room for it.
  */
-export default function ViewHead({ number, title, description }: Props) {
+export default function ViewHead({ number, title, description, hint }: Props) {
   return (
     <header className={styles.head}>
       <span className={styles.num} aria-hidden="true">
@@ -25,6 +27,7 @@ export default function ViewHead({ number, title, description }: Props) {
         </h1>
         {description ? <p className={styles.desc}>{description}</p> : null}
       </div>
+      {hint ? <p className={styles.hint}>{hint}</p> : null}
       <div className={styles.toggle}>
         <ThemeToggle />
       </div>
