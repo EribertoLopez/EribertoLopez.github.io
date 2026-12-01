@@ -323,8 +323,3 @@
     bottom: 22px;
   }
 }
-
-/* keep hyphenated words such as "10-agent" on one line */
-.nb {
-  white-space: nowrap;
-}

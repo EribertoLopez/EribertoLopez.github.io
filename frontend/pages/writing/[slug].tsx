@@ -14,13 +14,13 @@ export default function WritingPost({ post }: { post: PostType }) {
           <meta property="og:image" content={post.ogImage.url} />
         </Head>
       ) : null}
-      <Article title={post.title} date={post.date} coverImage={post.coverImage} content={post.content} back={{ href: '/writing', label: 'Writing' }} />
+      <Article title={post.title} date={post.date} tag={post.tag} lede={post.excerpt} coverImage={post.coverImage} content={post.content} back={{ href: '/writing', label: 'Writing' }} />
     </>
   )
 }
 
 export async function getStaticProps({ params }: { params: { slug: string } }) {
-  const post = getPostBySlug(params.slug, ['title', 'date', 'slug', 'content', 'ogImage', 'coverImage'])
+  const post = getPostBySlug(params.slug, ['title', 'date', 'slug', 'content', 'ogImage', 'coverImage', 'tag', 'excerpt'])
   const content = await markdownToHtml(post.content || '')
   return { props: { post: { ...post, content } } }
 }

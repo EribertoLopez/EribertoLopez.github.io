@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { KeyboardEvent, MouseEvent, useCallback, useEffect, useRef, useState } from 'react'
 import { ArrowRight } from 'lucide-react'
+import KeepHyphens from '../KeepHyphens'
 import styles from './CoverRail.module.css'
 
 export type RailCard = {
@@ -19,20 +20,6 @@ export type RailCard = {
 }
 
 export const RAIL_HINT = 'Hover, focus or tap a card to open it. Left and right arrow keys move between cards.'
-
-/** Keeps hyphenated words ("10-agent", "multi-agent") from breaking at the hyphen. */
-function Title({ text }: { text: string }) {
-  return (
-    <>
-      {text.split(' ').map((w, i) => (
-        <span key={i}>
-          {i > 0 ? ' ' : null}
-          {w.includes('-') ? <span className={styles.nb}>{w}</span> : w}
-        </span>
-      ))}
-    </>
-  )
-}
 
 const DESKTOP = '(min-width: 1024px)'
 const isDesktop = () => typeof window !== 'undefined' && window.matchMedia(DESKTOP).matches
@@ -106,7 +93,7 @@ export default function CoverRail({ cards, label }: { cards: RailCard[]; label: 
                 <span className={styles.tag}>{c.tag}</span>
               </span>
               <span className={styles.title}>
-                <Title text={c.title} />
+                <KeepHyphens text={c.title} />
               </span>
               {c.caption ? <span className={styles.caption}>{c.caption}</span> : null}
               {variant === 'bench' ? (
