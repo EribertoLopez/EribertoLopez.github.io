@@ -35,7 +35,7 @@ export default function Dock({ current, onAsk, onShare }: Props) {
           </button>
         </li>
         <li>
-          <button type="button" className={styles.dockItem} onClick={onShare}>
+          <button type="button" className={styles.dockItem} onClick={onShare} aria-haspopup="dialog" data-open-share>
             <span className={styles.dockIcon}>
               <QrIcon />
             </span>

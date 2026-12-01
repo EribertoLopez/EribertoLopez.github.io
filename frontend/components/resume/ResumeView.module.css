@@ -1,0 +1,18 @@
+.resume {
+  padding: 16px 16px 32px;
+}
+.ledgerWrap {
+  min-width: 0;
+}
+@media (min-width: 1024px) {
+  .resume {
+    display: grid;
+    grid-template-columns: 372px minmax(0, 1fr);
+    align-items: start;
+    padding: 0;
+  }
+  .ledgerWrap {
+    padding: 34px 48px 72px 52px;
+    max-width: 980px;
+  }
+}

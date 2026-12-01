@@ -1,15 +1,12 @@
-import View from '../../components/shell/View'
-import ViewHead from '../../components/shell/ViewHead'
-import Resume from '../../components/Resume'
+import type { GetStaticProps } from 'next'
+import ResumeView from '../../components/resume/ResumeView'
+import { loadResume } from '../../lib/resume/load'
+import type { Resume } from '../../lib/resume/types'
 
-// Interim: the existing résumé component inside the new shell. The ledger layout is P-ROB-46.
-export default function ResumeIndex() {
-  return (
-    <View title="Résumé">
-      <ViewHead number="04" title="Résumé" />
-      <div className="mt-6">
-        <Resume />
-      </div>
-    </View>
-  )
+export default function ResumePage({ resume }: { resume: Resume }) {
+  return <ResumeView resume={resume} />
 }
+
+export const getStaticProps: GetStaticProps<{ resume: Resume }> = async () => ({
+  props: { resume: loadResume() },
+})
