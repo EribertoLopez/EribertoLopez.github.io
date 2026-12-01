@@ -5,15 +5,7 @@ import { openChat } from '../shell/actions'
 import ThemeToggle from '../shell/ThemeToggle'
 import { ArrowIcon, DownIcon, GitHubIcon, LinkedInIcon, MailIcon, PersonPlusIcon, UpRightIcon } from './icons'
 import s from './Landing.module.css'
-
-// Public contact details (decisions log 2026-11-30).
-export const CONTACT = {
-  email: 'eribertolopez3@gmail.com',
-  linkedin: 'https://www.linkedin.com/in/eribertolopez',
-  github: 'https://github.com/EribertoLopez',
-  // The vCard file is built in Share mode (ROB-152) and served from public/.
-  vcard: '/eriberto-lopez.vcf',
-}
+import { CONTACT, VCARD_FILENAME, VCARD_PATH } from '../../lib/contact'
 
 type Tile = {
   label: string
@@ -89,7 +81,7 @@ export default function Landing({ previews = [] }: { previews?: Preview[] }) {
             <p className={s.line}>I turn messy processes into systems that just work.</p>
           </div>
 
-          <a className={s.save} href={CONTACT.vcard} download="Eriberto Lopez.vcf">
+          <a className={s.save} href={VCARD_PATH} download={VCARD_FILENAME}>
             <span className={s.saveIc}>
               <PersonPlusIcon />
             </span>
