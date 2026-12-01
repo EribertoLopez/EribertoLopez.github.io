@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import type { ComponentType, SVGProps } from 'react'
-import { DocIcon } from '../shell/icons'
+import { DocIcon, SparkIcon } from '../shell/icons'
+import { openChat } from '../shell/actions'
 import { ArrowIcon, DownIcon, GitHubIcon, LinkedInIcon, MailIcon, PersonPlusIcon, UpRightIcon } from './icons'
 import s from './Landing.module.css'
 
@@ -27,11 +28,19 @@ const TILES: Tile[] = [
   { label: 'Résumé', href: '/resume', Icon: DocIcon },
 ]
 
+export type Preview = {
+  /** Small mono tag over the title, e.g. "AI" or "Project". */
+  tag: string
+  title: string
+  href: string
+  cover: string
+}
+
 /**
  * The one-screen landing (P-ROB-44). Desktop: the name on one line across the top, the photo
  * on the left, and the description, Save contact and contact tiles on the right.
  */
-export default function Landing() {
+export default function Landing({ previews = [] }: { previews?: Preview[] }) {
   return (
     <section className={s.view} aria-labelledby="h-home">
       <div className={s.home}>
@@ -96,6 +105,27 @@ export default function Landing() {
               )
             })}
           </ul>
+
+          {previews.length ? (
+            <div className={s.peeks}>
+              {previews.map((p) => (
+                <Link key={p.href} className={s.peek} href={p.href}>
+                  {/* eslint-disable-next-line @next/next/no-img-element -- static export, images are unoptimized */}
+                  <img src={p.cover} alt="" decoding="async" />
+                  <span className={s.peekB}>
+                    <span className={s.tag}>{p.tag}</span>
+                    <b>{p.title}</b>
+                  </span>
+                  <ArrowIcon className={s.peekAr} />
+                </Link>
+              ))}
+              <button className={s.askpill} type="button" onClick={openChat} aria-haspopup="dialog">
+                <SparkIcon width={18} height={18} />
+                <span>Ask my AI about my experience</span>
+                <ArrowIcon width={18} height={18} />
+              </button>
+            </div>
+          ) : null}
         </div>
       </div>
     </section>
