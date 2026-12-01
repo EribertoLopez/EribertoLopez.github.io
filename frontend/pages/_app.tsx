@@ -1,7 +1,7 @@
 import { AppProps } from 'next/app'
 import Head from 'next/head'
 import '../styles/index.css'
-import ChatWidget from '../components/ChatWidget'
+import AskPanel from '../components/ask/AskPanel'
 import { ThemeProvider } from '../providers/theme-provider'
 import { archivo, geistMono } from '../lib/fonts'
 import AppShell from '../components/shell/AppShell'
@@ -28,7 +28,7 @@ export default function MyApp({ Component, pageProps }: AppProps) {
         <AppShell>
           <Component {...pageProps} />
         </AppShell>
-        <ChatWidget showLauncher={false} />
+        <AskPanel />
       </ThemeProvider>
     </>
   )
