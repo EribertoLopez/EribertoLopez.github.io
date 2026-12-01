@@ -14,6 +14,8 @@ ogImage:
   url: '/assets/blog/sdlc-grok-cursor-linear/cover.png'
 isPublished: true
 tag: 'How I work'
+cardTitle: 'SDLC with Grok, Cursor and Linear'
+cardImage: '/assets/cards/sdlc-grok-cursor-linear.jpg'
 category: 'agentic-engineering'
 ---
 ## Why I needed a process agents can follow
