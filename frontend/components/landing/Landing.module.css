@@ -1,0 +1,301 @@
+/* One-screen landing (P-ROB-44), ported from the Noir seafoam v2 prototype.
+   Colours come only from styles/tokens.css. The shell switches to the dock at 1024px,
+   so the landing does too. */
+
+/* The view is the size container, so name and photo can scale with cqw. */
+.view {
+  container-type: inline-size;
+  overflow: hidden;
+  /* the stage already reserves the bottom bar; fill what is left */
+  height: calc(100vh - var(--tab-h) - env(safe-area-inset-bottom));
+  height: calc(100dvh - var(--tab-h) - env(safe-area-inset-bottom));
+}
+.home {
+  height: 100%;
+  display: grid;
+}
+.name {
+  display: contents;
+}
+.nameA {
+  grid-area: a;
+  display: block;
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+  font-weight: 900;
+  font-stretch: 62%;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.nameLz {
+  display: none;
+}
+
+/* ---------- photo: plain rectangle, seafoam corner brackets, no round shapes ---------- */
+.photo {
+  grid-area: p;
+  position: relative;
+  min-height: 0;
+  margin: 0;
+}
+.photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 24%;
+}
+.photo::before {
+  content: '';
+  position: absolute;
+  inset: -9px;
+  z-index: 1;
+  pointer-events: none;
+  --b: var(--sea);
+  --t: 3px;
+  --l: 22px;
+  background:
+    linear-gradient(var(--b), var(--b)) top left / var(--l) var(--t) no-repeat,
+    linear-gradient(var(--b), var(--b)) top left / var(--t) var(--l) no-repeat,
+    linear-gradient(var(--b), var(--b)) top right / var(--l) var(--t) no-repeat,
+    linear-gradient(var(--b), var(--b)) top right / var(--t) var(--l) no-repeat,
+    linear-gradient(var(--b), var(--b)) bottom left / var(--l) var(--t) no-repeat,
+    linear-gradient(var(--b), var(--b)) bottom left / var(--t) var(--l) no-repeat,
+    linear-gradient(var(--b), var(--b)) bottom right / var(--l) var(--t) no-repeat,
+    linear-gradient(var(--b), var(--b)) bottom right / var(--t) var(--l) no-repeat;
+}
+:global(:root[data-theme='light']) .photo::before {
+  --b: var(--sea-text);
+}
+@media (prefers-color-scheme: light) {
+  :global(:root:not([data-theme])) .photo::before {
+    --b: var(--sea-text);
+  }
+}
+
+/* ---------- actions ---------- */
+.act {
+  grid-area: x;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.role {
+  margin: 0;
+  font-weight: 900;
+  font-stretch: 75%;
+  text-transform: uppercase;
+  line-height: 1;
+  letter-spacing: -0.005em;
+  white-space: nowrap;
+}
+.role span {
+  color: var(--sea-text);
+}
+.line {
+  margin: 0;
+  line-height: 1.3;
+  color: var(--text);
+}
+.intro {
+  display: none;
+}
+
+/* Save contact: the big seafoam block with its download square */
+.save {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 12px;
+  min-height: 64px;
+  padding: 6px 6px 6px 14px;
+  background: var(--sea);
+  color: var(--sea-ink);
+  text-decoration: none;
+  clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%);
+}
+.save:hover {
+  filter: brightness(1.05);
+}
+/* clip-path hides an outside outline, so draw it inside in ink (11:1 on seafoam) */
+.save:focus-visible {
+  outline: 3px solid var(--sea-ink);
+  outline-offset: -6px;
+}
+.saveIc {
+  display: grid;
+  place-items: center;
+}
+.saveT {
+  display: grid;
+  gap: 2px;
+}
+.saveT b {
+  font-size: 21px;
+  line-height: 1.05;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+.saveT small {
+  font-size: 13.5px;
+  line-height: 1.2;
+  font-weight: 500;
+}
+.saveDl {
+  display: grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  background: var(--sea-ink);
+  color: var(--sea);
+}
+
+/* Email, LinkedIn, GitHub, Résumé */
+.quad {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.quad > li {
+  display: contents;
+}
+.qbtn {
+  display: flex;
+  align-items: center;
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 700;
+  line-height: 1.1;
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
+}
+.qbtn:focus-visible {
+  outline-offset: -6px;
+}
+.qIc {
+  flex: none;
+  color: var(--sea-text);
+}
+.qAr {
+  display: none;
+}
+
+/* ================= desktop: dock on the left, one-line name ================= */
+@media (min-width: 1024px) {
+  .view {
+    height: 100vh;
+    height: 100dvh;
+  }
+  .home {
+    grid-template-columns: minmax(250px, 37%) minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    grid-template-areas:
+      'a a'
+      'p x';
+  }
+  .nameA {
+    font-size: 15.2cqw;
+    line-height: 0.8;
+    padding: 2.4cqw 2.3cqw 1.7cqw;
+    border-bottom: 4px solid var(--sea);
+  }
+  .nameLz {
+    display: inline;
+  }
+  .photo {
+    margin: 30px 18px 28px 30px;
+  }
+  .act {
+    min-height: 0;
+    justify-content: center;
+    gap: 12px;
+    padding: 26px clamp(24px, 3vw, 48px) 26px 14px;
+  }
+  .intro {
+    display: grid;
+    gap: 8px;
+  }
+  .role {
+    font-size: 26px;
+  }
+  .line {
+    font-size: 20px;
+  }
+  .save {
+    min-height: 96px;
+    gap: 18px;
+    padding: 8px 8px 8px 22px;
+  }
+  .saveT b {
+    font-size: 30px;
+  }
+  .saveT small {
+    font-size: 15px;
+  }
+  .saveDl {
+    width: 64px;
+    height: 64px;
+  }
+  .quad {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .qbtn {
+    gap: 12px;
+    min-height: 68px;
+    padding: 6px 16px;
+    font-size: 18px;
+    background: transparent;
+    box-shadow: inset 0 0 0 2px var(--line-strong);
+  }
+  .qbtn span {
+    flex: 1;
+  }
+  .qbtn:hover {
+    background: var(--raise);
+    box-shadow: inset 0 0 0 2px var(--sea-text);
+  }
+  .qAr {
+    display: block;
+    flex: none;
+    width: 20px;
+    height: 20px;
+    color: var(--sea-text);
+  }
+}
+
+/* short desktop screens (1024x768 and similar) */
+@media (min-width: 1024px) and (max-height: 820px) {
+  .act {
+    gap: 9px;
+    padding-top: 18px;
+    padding-bottom: 18px;
+  }
+  .role {
+    font-size: 22px;
+  }
+  .line {
+    font-size: 18px;
+  }
+  .save {
+    min-height: 78px;
+  }
+  .saveDl {
+    width: 54px;
+    height: 54px;
+  }
+  .saveT b {
+    font-size: 26px;
+  }
+  .qbtn {
+    min-height: 56px;
+    font-size: 17px;
+  }
+  .photo {
+    margin-top: 24px;
+    margin-bottom: 22px;
+  }
+}

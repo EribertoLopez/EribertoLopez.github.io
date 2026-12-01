@@ -1,0 +1,103 @@
+import Link from 'next/link'
+import type { ComponentType, SVGProps } from 'react'
+import { DocIcon } from '../shell/icons'
+import { ArrowIcon, DownIcon, GitHubIcon, LinkedInIcon, MailIcon, PersonPlusIcon, UpRightIcon } from './icons'
+import s from './Landing.module.css'
+
+// Public contact details (decisions log 2026-11-30).
+export const CONTACT = {
+  email: 'eribertolopez3@gmail.com',
+  linkedin: 'https://www.linkedin.com/in/eribertolopez',
+  github: 'https://github.com/EribertoLopez',
+  // The vCard file is built in Share mode (ROB-152) and served from public/.
+  vcard: '/eriberto-lopez.vcf',
+}
+
+type Tile = {
+  label: string
+  href: string
+  Icon: ComponentType<SVGProps<SVGSVGElement>>
+  external?: boolean
+}
+
+const TILES: Tile[] = [
+  { label: 'Email', href: `mailto:${CONTACT.email}`, Icon: MailIcon },
+  { label: 'LinkedIn', href: CONTACT.linkedin, Icon: LinkedInIcon, external: true },
+  { label: 'GitHub', href: CONTACT.github, Icon: GitHubIcon, external: true },
+  { label: 'Résumé', href: '/resume', Icon: DocIcon },
+]
+
+/**
+ * The one-screen landing (P-ROB-44). Desktop: the name on one line across the top, the photo
+ * on the left, and the description, Save contact and contact tiles on the right.
+ */
+export default function Landing() {
+  return (
+    <section className={s.view} aria-labelledby="h-home">
+      <div className={s.home}>
+        <h1 id="h-home" className="sr-only" tabIndex={-1} data-view-heading>
+          Eriberto Lopez
+        </h1>
+
+        <div className={s.name} aria-hidden="true">
+          <span className={s.nameA}>
+            Eriberto<span className={s.nameLz}> Lopez</span>
+          </span>
+        </div>
+
+        <figure className={s.photo}>
+          {/* eslint-disable-next-line @next/next/no-img-element -- static export, images are unoptimized */}
+          <img src="/assets/portrait/eri.jpg" alt="Eri smiling at the camera, a close portrait" width={900} height={873} decoding="async" />
+        </figure>
+
+        <div className={s.act}>
+          <div className={s.intro}>
+            <p className={s.role}>
+              Software engineer<span> · AI &amp; cloud</span>
+            </p>
+            <p className={s.line}>I turn messy processes into systems that just work.</p>
+          </div>
+
+          <a className={s.save} href={CONTACT.vcard} download="Eriberto Lopez.vcf">
+            <span className={s.saveIc}>
+              <PersonPlusIcon />
+            </span>
+            <span className={s.saveT}>
+              <b>Save contact</b>
+              <small>Adds me to your phone</small>
+            </span>
+            <span className={s.saveDl}>
+              <DownIcon />
+            </span>
+          </a>
+
+          <ul className={s.quad}>
+            {TILES.map(({ label, href, Icon, external }) => {
+              const inner = (
+                <>
+                  <Icon className={s.qIc} />
+                  <span>{label}</span>
+                  {external ? <UpRightIcon className={s.qAr} /> : <ArrowIcon className={s.qAr} />}
+                </>
+              )
+              return (
+                <li key={label}>
+                  {href.startsWith('/') ? (
+                    <Link className={s.qbtn} href={href}>
+                      {inner}
+                    </Link>
+                  ) : (
+                    <a className={s.qbtn} href={href} {...(external ? { rel: 'noopener noreferrer', target: '_blank' } : {})}>
+                      {inner}
+                      {external ? <span className="sr-only"> (opens in a new tab)</span> : null}
+                    </a>
+                  )}
+                </li>
+              )
+            })}
+          </ul>
+        </div>
+      </div>
+    </section>
+  )
+}
