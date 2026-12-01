@@ -4,10 +4,12 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "prebuild": "node --experimental-strip-types --no-warnings scripts/write-vcard.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "check:contrast": "node scripts/check-contrast.mjs"
+    "check:contrast": "node scripts/check-contrast.mjs",
+    "vcard": "node --experimental-strip-types --no-warnings scripts/write-vcard.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.32.0",
