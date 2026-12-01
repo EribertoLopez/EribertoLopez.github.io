@@ -1,5 +1,4 @@
-import Head from 'next/head'
-import { SITE_NAME } from '../components/shell/View'
+import Seo from '../components/Seo'
 import Landing, { type Preview } from '../components/landing/Landing'
 import { getAllPosts, getAllProjects } from '../lib/api'
 
@@ -7,9 +6,7 @@ import { getAllPosts, getAllProjects } from '../lib/api'
 export default function Index({ previews }: { previews: Preview[] }) {
   return (
     <>
-      <Head>
-        <title>{SITE_NAME}</title>
-      </Head>
+      <Seo path="/" type="profile" />
       <Landing previews={previews} />
     </>
   )

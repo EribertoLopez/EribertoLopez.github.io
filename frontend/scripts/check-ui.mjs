@@ -144,6 +144,43 @@ for (const [width, height] of [
   await ctx.close()
 }
 
+// 4. link previews: each page has its own title, a description and an og:image that loads (ROB-158)
+{
+  const { ctx, page } = await open(1440, 900, 'dark')
+  const titles = new Map()
+  for (const [name, path] of VIEWS) {
+    await page.goto(base + path, { waitUntil: 'domcontentloaded' })
+    const m = await page.evaluate(() => {
+      const get = (sel) => document.head.querySelector(sel)?.getAttribute('content') || null
+      return {
+        title: document.title,
+        description: get('meta[name="description"]'),
+        ogTitle: get('meta[property="og:title"]'),
+        ogImage: get('meta[property="og:image"]'),
+        ogUrl: get('meta[property="og:url"]'),
+        card: get('meta[name="twitter:card"]'),
+        ogImages: document.head.querySelectorAll('meta[property="og:image"]').length,
+      }
+    })
+    const problems = []
+    if (!m.title) problems.push('no title')
+    if (titles.has(m.title)) problems.push(`same title as ${titles.get(m.title)}`)
+    titles.set(m.title, path)
+    if (!m.description) problems.push('no description')
+    if (m.ogTitle !== m.title) problems.push('og:title differs from title')
+    if (m.ogImages !== 1) problems.push(`${m.ogImages} og:image tags`)
+    if (!m.ogImage?.startsWith('https://eribertolopez.com/')) problems.push(`og:image not absolute: ${m.ogImage}`)
+    if (!m.ogUrl?.startsWith('https://eribertolopez.com/')) problems.push(`og:url: ${m.ogUrl}`)
+    if (m.card !== 'summary_large_image') problems.push('no twitter card')
+    if (m.ogImage) {
+      const r = await page.request.get(base + new URL(m.ogImage).pathname)
+      if (!r.ok() || !String(r.headers()['content-type']).startsWith('image/')) problems.push(`og:image does not load (${r.status()})`)
+    }
+    report(!problems.length, `preview ${path}`, problems.join('; ') || `"${m.title}" + ${new URL(m.ogImage).pathname}`)
+  }
+  await ctx.close()
+}
+
 await browser.close()
 close()
 if (failures) {

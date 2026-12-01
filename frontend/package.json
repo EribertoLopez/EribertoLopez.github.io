@@ -14,7 +14,8 @@
     "verify:share": "node --experimental-strip-types --no-warnings scripts/verify-share-qr.mjs",
     "check:landing": "node scripts/check-landing-fit.mjs",
     "check:ui": "node scripts/check-ui.mjs",
-    "check:browser": "npm run check:ui && npm run check:landing && npm run verify:share"
+    "check:browser": "npm run check:ui && npm run check:landing && npm run verify:share",
+    "og:images": "node scripts/make-og-images.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.32.0",
