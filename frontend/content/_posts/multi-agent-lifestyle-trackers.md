@@ -14,6 +14,9 @@ author:
 ogImage:
   url: '/assets/blog/multi-agent-lifestyle-trackers/cover.png'
 isPublished: true
+tag: 'Build log'
+cardTitle: 'A multi-agent lifestyle tracker with Grok Bot'
+cardImage: '/assets/cards/multi-agent-lifestyle-trackers.jpg'
 category: 'agentic-engineering'
 ---
 

@@ -15,7 +15,7 @@ export default function ProjectPage({ post }: { post: ProjectType }) {
           <meta property="og:image" content={post.ogImage.url} />
         </Head>
       ) : null}
-      <Article title={post.title} date={post.date} coverImage={post.coverImage} content={post.content} back={{ href: '/projects', label: 'Projects' }}>
+      <Article title={post.title} date={post.date} tag={post.tag} lede={post.excerpt} coverImage={post.coverImage} content={post.content} back={{ href: '/projects', label: 'Projects' }}>
         {post.gallery ? (
           <div className="mt-16">
             <Gallery images={post.gallery.map((g, i) => ({ src: g, gridArea: `img${i + 1}`, alt: `${post.title}, photo ${i + 1}` }))} />
@@ -27,7 +27,7 @@ export default function ProjectPage({ post }: { post: ProjectType }) {
 }
 
 export async function getStaticProps({ params }: { params: { slug: string } }) {
-  const post = getProjectBySlug(params.slug, ['title', 'date', 'slug', 'content', 'ogImage', 'coverImage', 'gallery'])
+  const post = getProjectBySlug(params.slug, ['title', 'date', 'slug', 'content', 'ogImage', 'coverImage', 'gallery', 'tag', 'excerpt'])
   const content = await markdownToHtml(post.content || '')
   return { props: { post: { ...post, content } } }
 }

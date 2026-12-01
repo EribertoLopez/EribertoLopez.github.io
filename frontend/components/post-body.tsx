@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import { useTheme } from 'next-themes'
 import markdownStyles from './markdown-styles.module.css'
 
 type Props = {
@@ -6,23 +7,19 @@ type Props = {
 }
 
 const PostBody = ({ content }: Props) => {
-  useEffect(() => {
-    const diagrams = document.querySelectorAll('.markdown-content .mermaid')
-    if (diagrams.length === 0) {
-      return
-    }
-    // Mermaid is large, so load it only when a post contains a diagram.
-    void import('../lib/renderMermaid').then(({ renderMermaid }) => renderMermaid())
-  }, [content])
+  const { resolvedTheme } = useTheme()
 
-  return (
-    <div className="max-w-2xl mx-auto">
-      <div
-        className={markdownStyles['markdown']}
-        dangerouslySetInnerHTML={{ __html: content }}
-      />
-    </div>
-  )
+  useEffect(() => {
+    if (!document.querySelector('.markdown-content .mermaid')) return
+    // Mermaid is large, so load it only when a post contains a diagram. Re-render when the theme
+    // changes so the diagram picks up the new colours (after next-themes has set data-theme).
+    const frame = window.requestAnimationFrame(() => {
+      void import('../lib/renderMermaid').then(({ renderMermaid }) => renderMermaid())
+    })
+    return () => window.cancelAnimationFrame(frame)
+  }, [content, resolvedTheme])
+
+  return <div className={markdownStyles.markdown} dangerouslySetInnerHTML={{ __html: content }} />
 }
 
 export default PostBody
