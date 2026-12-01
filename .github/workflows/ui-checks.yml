@@ -62,6 +62,9 @@ jobs:
       - name: Share QR codes decode
         run: npm run verify:share
 
+      - name: Accessibility (axe scan, keyboard focus, reduced motion)
+        run: npm run check:a11y
+
       - name: Upload screenshots
         if: always()
         uses: actions/upload-artifact@v4
