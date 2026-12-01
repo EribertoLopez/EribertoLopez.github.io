@@ -183,6 +183,145 @@
   display: none;
 }
 
+/* ================= phone and tablet: bottom bar, stacked name ================= */
+.nameB,
+.tg,
+.cap {
+  display: none;
+}
+@media (max-width: 1023.98px) {
+  .home {
+    grid-template-columns: minmax(0, 1fr) 20cqw;
+    grid-template-rows: auto minmax(0, 1fr) auto auto;
+    grid-template-areas:
+      'a a'
+      'p b'
+      'c c'
+      'x x';
+  }
+  .nameA {
+    font-size: 24.6cqw;
+    line-height: 0.78;
+    padding: 4.4cqw 3.6cqw 3.2cqw;
+  }
+  .nameB {
+    grid-area: b;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    padding: 3cqw 0;
+    overflow: hidden;
+    background: var(--sea);
+    color: var(--sea-ink);
+  }
+  .nameB span {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+    font-weight: 900;
+    font-stretch: 62%;
+    text-transform: uppercase;
+    font-size: 24.6cqw;
+    line-height: 0.78;
+    white-space: nowrap;
+  }
+  .tg {
+    grid-area: b;
+    display: block;
+    align-self: start;
+    justify-self: center;
+    margin-top: 8px;
+    z-index: 2;
+  }
+  .tg button,
+  .tg button:hover {
+    background: var(--sea-ink);
+    color: var(--sea);
+    border-color: var(--sea-ink);
+  }
+  .tg button:focus-visible {
+    outline-color: var(--sea-ink);
+  }
+  .photo {
+    margin: 5cqw 5cqw 3cqw 4.4cqw;
+  }
+  .cap {
+    grid-area: c;
+    display: block;
+    padding: 14px 4.4cqw 3.4cqw;
+  }
+  .cap .role {
+    font-size: clamp(18px, 5.7cqw, 34px);
+  }
+  .cap .line {
+    margin-top: 8px;
+    font-size: clamp(16px, 4.4cqw, 21px);
+  }
+  .arc {
+    margin: 10px 0 0;
+    font: 500 11.5px/1.5 var(--font-mono), ui-monospace, monospace;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .arc i {
+    font-style: normal;
+    color: var(--gold-text);
+  }
+  .act {
+    gap: 8px;
+    padding: 0 16px 14px;
+  }
+  .quad {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .qbtn {
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    min-height: 62px;
+    padding: 6px 2px;
+    background: var(--raise);
+    font-size: 14px;
+  }
+  .qbtn:hover {
+    background: var(--line);
+  }
+}
+/* short phones (360x740 and smaller): drop the career line, then the description */
+@media (max-width: 1023.98px) and (max-height: 760px) {
+  .arc {
+    display: none;
+  }
+  .cap .line {
+    margin-top: 4px;
+  }
+  .nameA,
+  .nameB span {
+    font-size: 22cqw;
+  }
+  .save {
+    min-height: 56px;
+  }
+  .saveDl {
+    width: 44px;
+    height: 44px;
+  }
+  .qbtn {
+    min-height: 56px;
+  }
+}
+@media (max-width: 1023.98px) and (max-height: 640px) {
+  .cap .line {
+    display: none;
+  }
+  .photo {
+    margin-top: 12px;
+    margin-bottom: 12px;
+  }
+}
+
 /* ================= desktop: dock on the left, one-line name ================= */
 @media (min-width: 1024px) {
   .view {

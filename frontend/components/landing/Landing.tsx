@@ -2,6 +2,7 @@ import Link from 'next/link'
 import type { ComponentType, SVGProps } from 'react'
 import { DocIcon, SparkIcon } from '../shell/icons'
 import { openChat } from '../shell/actions'
+import ThemeToggle from '../shell/ThemeToggle'
 import { ArrowIcon, DownIcon, GitHubIcon, LinkedInIcon, MailIcon, PersonPlusIcon, UpRightIcon } from './icons'
 import s from './Landing.module.css'
 
@@ -38,7 +39,9 @@ export type Preview = {
 
 /**
  * The one-screen landing (P-ROB-44). Desktop: the name on one line across the top, the photo
- * on the left, and the description, Save contact and contact tiles on the right.
+ * on the left, and the description, Save contact, contact tiles and two previews on the right.
+ * Phone: ERIBERTO across the top, LOPEZ in a seafoam band beside the photo, the caption,
+ * Save contact and four buttons, with Ask and Share in the bottom bar.
  */
 export default function Landing({ previews = [] }: { previews?: Preview[] }) {
   return (
@@ -52,12 +55,31 @@ export default function Landing({ previews = [] }: { previews?: Preview[] }) {
           <span className={s.nameA}>
             Eriberto<span className={s.nameLz}> Lopez</span>
           </span>
+          {/* phone: LOPEZ runs up the seafoam band beside the photo */}
+          <span className={s.nameB}>
+            <span>Lopez</span>
+          </span>
+        </div>
+        {/* phone only: the bottom bar has no room for the theme toggle, so it sits at the top of the band */}
+        <div className={s.tg}>
+          <ThemeToggle />
         </div>
 
         <figure className={s.photo}>
           {/* eslint-disable-next-line @next/next/no-img-element -- static export, images are unoptimized */}
           <img src="/assets/portrait/eri.jpg" alt="Eri smiling at the camera, a close portrait" width={900} height={873} decoding="async" />
         </figure>
+
+        {/* phone caption under the photo (desktop shows the same lines in .intro) */}
+        <div className={s.cap}>
+          <p className={s.role}>
+            Software engineer<span> · AI &amp; cloud</span>
+          </p>
+          <p className={s.line}>I turn messy processes into systems that just work.</p>
+          <p className={s.arc}>
+            Biology <i aria-hidden="true">→</i> Lab automation <i aria-hidden="true">→</i> Cloud <i aria-hidden="true">→</i> AI
+          </p>
+        </div>
 
         <div className={s.act}>
           <div className={s.intro}>
