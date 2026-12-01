@@ -4,6 +4,7 @@ import Dock from './Dock'
 import BottomBar from './BottomBar'
 import { viewForPath } from './nav-items'
 import { openChat, shareSite } from './actions'
+import { useFocusViewHeading } from './useFocusViewHeading'
 import styles from './Shell.module.css'
 
 /** The app shell: skip link, desktop dock, phone bottom bar, and the main region every page renders into. */
@@ -11,6 +12,7 @@ export default function AppShell({ children }: { children: ReactNode }) {
   const { pathname } = useRouter()
   const current = viewForPath(pathname)
   const [status, setStatus] = useState('')
+  useFocusViewHeading()
 
   const onShare = useCallback(async () => {
     const msg = await shareSite()
