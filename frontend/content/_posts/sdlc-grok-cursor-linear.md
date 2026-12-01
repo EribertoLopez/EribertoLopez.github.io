@@ -13,6 +13,7 @@ author:
 ogImage:
   url: '/assets/blog/sdlc-grok-cursor-linear/cover.png'
 isPublished: true
+tag: 'How I work'
 category: 'agentic-engineering'
 ---
 ## Why I needed a process agents can follow
