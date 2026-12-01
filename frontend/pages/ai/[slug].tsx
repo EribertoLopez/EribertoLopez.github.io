@@ -11,5 +11,7 @@ export async function getStaticProps({ params }: { params: { slug: string } }) {
 }
 
 export async function getStaticPaths() {
-  return { paths: getPostsByCategory('agentic-engineering', ['slug']).map((p) => ({ params: { slug: p.slug } })), fallback: false }
+  return { paths: getPostsByCategory('agentic-engineering', ['slug', 'isPublished'])
+      .filter((p) => (p.isPublished as unknown) === true)
+      .map((p) => ({ params: { slug: p.slug } })), fallback: false }
 }

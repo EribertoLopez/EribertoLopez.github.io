@@ -33,6 +33,7 @@ export async function getStaticProps({ params }: { params: { slug: string } }) {
 }
 
 export async function getStaticPaths() {
-  const projects = getAllProjects(['slug'])
+  // Only published projects get a page; drafts are not exported (ROB-160).
+  const projects = getAllProjects(['slug', 'isPublished']).filter((p) => (p.isPublished as unknown) === true)
   return { paths: projects.map((p) => ({ params: { slug: p.slug } })), fallback: false }
 }

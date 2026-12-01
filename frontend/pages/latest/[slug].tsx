@@ -11,5 +11,7 @@ export async function getStaticProps({ params }: { params: { slug: string } }) {
 }
 
 export async function getStaticPaths() {
-  return { paths: getAllPosts(['slug']).map((p) => ({ params: { slug: p.slug } })), fallback: false }
+  // Old links to drafts have no page to land on, so only published posts get a redirect.
+  const posts = getAllPosts(['slug', 'isPublished']).filter((p) => (p.isPublished as unknown) === true)
+  return { paths: posts.map((p) => ({ params: { slug: p.slug } })), fallback: false }
 }

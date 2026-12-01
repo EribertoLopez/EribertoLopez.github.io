@@ -41,7 +41,7 @@
       "bullets": [
         "Roles held: Software Engineer III, Senior Software Engineer, Software Engineering Manager.",
         "Led a team of {{5}} developers building a distributed workflow engine.",
-        "Made the workflow builder load {{53% faster}} by moving its React components to MobX.",
+        "Cut the workflow builder's load time by {{53%}} by moving its React components to MobX.",
         "Raised cloud-lab sample throughput {{64x}} by tuning computer vision and robot commands.",
         "Cut hands-on quality-control time by {{50%}} with Python software that finds cell clusters in flow cytometry data.",
         "Curated the open-source **Autoprotocol** scientific intent schemas."
