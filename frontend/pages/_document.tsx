@@ -2,9 +2,9 @@ import { Html, Head, Main, NextScript } from 'next/document'
 
 export default function Document() {
   return (
-    <Html lang="en">
+    <Html lang="en" suppressHydrationWarning>
       <Head />
-      <body style={{ background: 'rgb(17 24 39)'}}>
+      <body>
         <Main />
         <NextScript />
       </body>

@@ -1,28 +1,124 @@
+/* Article body on the post and project pages, in the Noir seafoam tokens (both themes). */
 .markdown {
-  @apply text-lg leading-relaxed;
+  font-size: 18px;
+  line-height: 1.65;
+  color: var(--text);
+  overflow-wrap: break-word;
 }
 
 .markdown p,
 .markdown ul,
 .markdown ol,
-.markdown blockquote {
-  @apply my-6;
+.markdown blockquote,
+.markdown pre {
+  margin: 1.25em 0;
 }
 
-/* Tailwind's preflight sets list-style: none and padding: 0 on every ol. */
+/* Tailwind's preflight removes list styles. */
+.markdown ul {
+  list-style: square;
+  padding-left: 1.4rem;
+}
 .markdown ol {
   list-style: decimal;
-  padding-left: 1.5rem;
+  padding-left: 1.6rem;
 }
-
-.markdown ol > li {
+.markdown li {
   display: list-item;
+  margin: 0.4em 0;
+}
+.markdown li::marker {
+  color: var(--sea-text);
+}
+.markdown ol > li::marker {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.85em;
+  color: var(--gold-text);
 }
 
+.markdown h1,
+.markdown h2,
+.markdown h3,
+.markdown h4 {
+  font-family: var(--font-display), sans-serif;
+  font-weight: 800;
+  font-stretch: 80%;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+.markdown h1 {
+  margin: 2em 0 0.6em;
+  font-size: 34px;
+}
 .markdown h2 {
-  @apply text-3xl mt-12 mb-4 leading-snug;
+  margin: 2em 0 0.6em;
+  padding-top: 0.6em;
+  border-top: 1px solid var(--line);
+  font-size: 30px;
+}
+.markdown h3 {
+  margin: 1.6em 0 0.5em;
+  font-size: 23px;
+}
+.markdown h4 {
+  margin: 1.4em 0 0.4em;
+  font-size: 19px;
+}
+.markdown > :global(.markdown-content) > :first-child,
+.markdown > :global(.markdown-content) > h2:first-child {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
 }
 
-.markdown h3 {
-  @apply text-2xl mt-8 mb-4 leading-snug;
+.markdown strong {
+  font-weight: 750;
+}
+
+.markdown blockquote {
+  padding: 0.2em 0 0.2em 1.1em;
+  border-left: 4px solid var(--sea);
+  color: var(--muted);
+}
+
+.markdown hr {
+  margin: 2.5em 0;
+  border: 0;
+  border-top: 3px solid var(--text);
+}
+
+.markdown code {
+  padding: 0.1em 0.35em;
+  background: var(--raise);
+  font-family: var(--font-mono), monospace;
+  font-size: 0.85em;
+}
+.markdown pre {
+  padding: 16px;
+  overflow-x: auto;
+  background: var(--inset);
+  border: 1px solid var(--line);
+  font-size: 14px;
+  line-height: 1.55;
+}
+.markdown pre code {
+  padding: 0;
+  background: transparent;
+  font-size: inherit;
+}
+
+.markdown img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 1.5em auto;
+}
+
+@media (min-width: 1024px) {
+  .markdown {
+    font-size: 19px;
+  }
+  .markdown h2 {
+    font-size: 34px;
+  }
 }

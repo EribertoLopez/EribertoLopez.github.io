@@ -1,0 +1,2 @@
+# vCard needs CRLF line ends (RFC 2426); keep git from rewriting them.
+frontend/public/*.vcf -text

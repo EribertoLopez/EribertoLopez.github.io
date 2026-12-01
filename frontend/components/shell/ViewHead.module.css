@@ -1,0 +1,87 @@
+.head {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 4px 14px;
+  align-items: end;
+  padding-bottom: 14px;
+  border-bottom: 3px solid var(--text);
+}
+.num {
+  align-self: start;
+  padding-top: 12px;
+  font: 500 15px/1 var(--font-mono), monospace;
+  letter-spacing: 0.1em;
+  color: var(--gold-text);
+}
+.titles {
+  min-width: 0;
+}
+.title {
+  margin: 0;
+  font-family: var(--font-display), sans-serif;
+  font-weight: 900;
+  font-stretch: 62%;
+  text-transform: uppercase;
+  font-size: clamp(54px, 17vw, 76px);
+  line-height: 0.84;
+  overflow-wrap: anywhere;
+}
+.title:focus {
+  outline: none;
+}
+.title:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+.desc {
+  margin: 8px 0 0;
+  max-width: 46ch;
+  font-size: 16px;
+  line-height: 1.35;
+  color: var(--muted);
+}
+.toggle {
+  align-self: start;
+}
+.hint {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .head {
+    gap: 0 20px;
+    padding-bottom: 16px;
+  }
+  .num {
+    font-size: 17px;
+    padding-top: 10px;
+  }
+  .title {
+    font-size: 84px;
+  }
+  .desc {
+    margin-top: 10px;
+    font-size: 17px;
+  }
+  /* the dock carries the theme toggle on desktop */
+  .toggle {
+    display: none;
+  }
+}
+
+/* The hint needs the room; under 1100px the title and description take it. */
+@media (min-width: 1100px) {
+  .hint {
+    display: block;
+    grid-column: 3;
+    grid-row: 1;
+    align-self: end;
+    max-width: 34ch;
+    margin: 0;
+    padding-bottom: 6px;
+    text-align: right;
+    font: 500 12.5px/1.45 var(--font-mono), monospace;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+  }
+}

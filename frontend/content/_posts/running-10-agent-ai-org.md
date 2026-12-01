@@ -12,6 +12,9 @@ author:
 ogImage:
   url: '/assets/blog/agentic-engineering/cover.png'
 isPublished: true
+tag: 'AI'
+cardTitle: 'Running a 10-agent AI org'
+cardImage: '/assets/cards/running-10-agent-ai-org.jpg'
 category: 'agentic-engineering'
 ---
 
