@@ -26,6 +26,9 @@
 
 .status {
   position: absolute;
+  /* pinned to the top so the 1px live region never adds a page scroll below main */
+  top: 0;
+  left: 0;
   width: 1px;
   height: 1px;
   overflow: hidden;
