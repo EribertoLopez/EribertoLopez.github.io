@@ -11,7 +11,11 @@
     "check:contrast": "node scripts/check-contrast.mjs",
     "check:resume": "node scripts/check-resume.mjs",
     "vcard": "node --experimental-strip-types --no-warnings scripts/write-vcard.mjs",
-    "verify:share": "node --experimental-strip-types --no-warnings scripts/verify-share-qr.mjs"
+    "verify:share": "node --experimental-strip-types --no-warnings scripts/verify-share-qr.mjs",
+    "check:landing": "node scripts/check-landing-fit.mjs",
+    "check:ui": "node scripts/check-ui.mjs",
+    "check:browser": "npm run check:ui && npm run check:landing && npm run verify:share && npm run check:a11y",
+    "check:a11y": "node scripts/check-a11y.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.32.0",
@@ -47,6 +51,7 @@
     "@types/react": "^18",
     "@types/react-dom": "^18",
     "autoprefixer": "^10.4.20",
+    "axe-core": "4.10.2",
     "eslint": "^8",
     "eslint-config-next": "14.2.21",
     "jsqr": "1.4.0",

@@ -6,23 +6,13 @@
 //   - a link or button on the landing sits outside the viewport or under the bottom bar,
 //   - a link or button is smaller than 44x44.
 //
-// Usage (with the site running, e.g. `npm run build && npx serve out` or `npm run dev`):
-//   node scripts/check-landing-fit.mjs [baseUrl]      default http://localhost:3000
-// Needs Playwright with Chromium. It is not a project dependency yet (ROB-156 adds the test setup),
-// so install it where Node can find it, e.g. `npm i -g playwright && npx playwright install chromium`
-// and run with NODE_PATH="$(npm root -g)".
-import { createRequire } from 'node:module'
+// Usage: npm run build && npm run check:landing           (serves out/ itself)
+//        node scripts/check-landing-fit.mjs http://localhost:3000   (checks a running site instead)
+import { chromium } from 'playwright-core'
+import { serveOut } from './lib/serve-out.mjs'
 
-const require = createRequire(import.meta.url)
-let chromium
-try {
-  ;({ chromium } = require('playwright'))
-} catch {
-  console.error('Playwright not found. See the usage notes at the top of this file.')
-  process.exit(2)
-}
-
-const base = (process.argv[2] || 'http://localhost:3000').replace(/\/$/, '')
+const server = process.argv[2] ? null : await serveOut()
+const base = (process.argv[2] || server.base).replace(/\/$/, '')
 const SIZES = [
   [1440, 900],
   [1024, 768],
@@ -94,4 +84,5 @@ for (const [width, height] of SIZES) {
 }
 
 await browser.close()
+server?.close()
 process.exit(failures ? 1 : 0)

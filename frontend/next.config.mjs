@@ -1,7 +1,5 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  eslint: { ignoreDuringBuilds: true },
-  typescript: { ignoreBuildErrors: true },
   images: { unoptimized: true },
   // Explicitly inline env vars into the client bundle.
   // Required for static export (output: "export") where process.env isn't available at runtime.
