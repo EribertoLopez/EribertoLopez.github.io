@@ -15,14 +15,16 @@ const BENCH: RailCard = {
   variant: 'bench',
 }
 
+const DESCRIPTION = 'Things made away from the keyboard, and one thing still on the bench.'
+
 export default function ProjectsIndex({ cards }: { cards: RailCard[] }) {
   return (
-    <View title="Projects">
+    <View title="Projects" description={DESCRIPTION} image="/og/projects.png">
       <div className={railView.screen}>
         <ViewHead
           number="03"
           title="Projects"
-          description="Things made away from the keyboard, and one thing still on the bench."
+          description={DESCRIPTION}
           hint={RAIL_HINT}
         />
         <CoverRail cards={cards} label="Projects" />

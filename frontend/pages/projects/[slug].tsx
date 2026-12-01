@@ -1,5 +1,4 @@
 import ErrorPage from 'next/error'
-import Head from 'next/head'
 import Article from '../../components/Article'
 import Gallery from '../../components/gallery'
 import { getAllProjects, getProjectBySlug } from '../../lib/api'
@@ -10,12 +9,7 @@ export default function ProjectPage({ post }: { post: ProjectType }) {
   if (!post?.slug) return <ErrorPage statusCode={404} />
   return (
     <>
-      {post.ogImage?.url ? (
-        <Head>
-          <meta property="og:image" content={post.ogImage.url} />
-        </Head>
-      ) : null}
-      <Article title={post.title} date={post.date} tag={post.tag} lede={post.excerpt} coverImage={post.coverImage} content={post.content} back={{ href: '/projects', label: 'Projects' }}>
+      <Article title={post.title} date={post.date} tag={post.tag} lede={post.excerpt} coverImage={post.coverImage} ogImage={post.ogImage?.url} content={post.content} back={{ href: '/projects', label: 'Projects' }}>
         {post.gallery ? (
           <div className="mt-16">
             <Gallery images={post.gallery.map((g, i) => ({ src: g, gridArea: `img${i + 1}`, alt: `${post.title}, photo ${i + 1}` }))} />

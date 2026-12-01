@@ -15,7 +15,8 @@
     "check:landing": "node scripts/check-landing-fit.mjs",
     "check:ui": "node scripts/check-ui.mjs",
     "check:browser": "npm run check:ui && npm run check:landing && npm run verify:share && npm run check:a11y",
-    "check:a11y": "node scripts/check-a11y.mjs"
+    "check:a11y": "node scripts/check-a11y.mjs",
+    "og:images": "node scripts/make-og-images.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.32.0",
