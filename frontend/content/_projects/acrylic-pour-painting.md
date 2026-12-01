@@ -9,6 +9,8 @@ author:
 ogImage:
   url: '/assets/images/acryclic_cells_rainbow_zoom_in.jpeg'
 isPublished: true
+tag: 'Painting'
+cardImage: '/assets/cards/acrylic-pour-painting.jpg'
 gallery: [
   '/assets/images/20220222_184412.jpg',
   '/assets/images/me_drawing_at_SAMRemix.jpg',
