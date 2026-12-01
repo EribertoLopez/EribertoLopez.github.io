@@ -12,6 +12,7 @@ author:
 ogImage:
   url: '/assets/blog/agentic-engineering/cover.png'
 isPublished: true
+tag: 'AI'
 category: 'agentic-engineering'
 ---
 

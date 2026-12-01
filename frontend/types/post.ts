@@ -13,6 +13,8 @@ type PostType = {
   }
   content: string
   category?: string
+  /** Writing tag: AI, Build log, How I work or Personal. Required on published posts. */
+  tag?: string
 }
 
 export default PostType
