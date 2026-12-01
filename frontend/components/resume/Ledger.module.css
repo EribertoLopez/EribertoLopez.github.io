@@ -1,0 +1,260 @@
+/* Résumé ledger (Noir seafoam v2). Colours come only from styles/tokens.css. */
+.ledger {
+  min-width: 0;
+}
+.intro {
+  margin: 0;
+  padding: 14px 0 6px;
+  border-top: 3px solid var(--text);
+  font-size: 19px;
+  line-height: 1.4;
+  color: var(--text);
+}
+.h {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin: 28px 0 0;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line-strong);
+  font-family: var(--font-display), sans-serif;
+  font-weight: 900;
+  font-stretch: 62%;
+  text-transform: uppercase;
+  font-size: 38px;
+  line-height: 0.9;
+}
+.hn {
+  font: 500 14px/1 var(--font-mono), monospace;
+  letter-spacing: 0.1em;
+  color: var(--gold-text);
+}
+
+/* ---------- jobs ---------- */
+.job {
+  display: grid;
+  gap: 6px;
+  padding: 20px 0 22px;
+  border-bottom: 1px solid var(--line);
+}
+.when {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  margin: 0;
+  font: 500 13px/1.4 var(--font-mono), monospace;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--gold-text);
+  font-variant-numeric: tabular-nums;
+}
+.sep {
+  white-space: pre;
+  color: var(--muted);
+}
+.to {
+  color: var(--muted);
+}
+.main {
+  min-width: 0;
+}
+.role {
+  margin: 0;
+  font-weight: 800;
+  font-stretch: 85%;
+  font-size: 24px;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+.org {
+  margin: 4px 0 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--sea-text);
+}
+.org span {
+  font-weight: 400;
+  color: var(--muted);
+}
+.org span::before {
+  content: '\00b7\00a0';
+}
+.ul {
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+}
+.ul li {
+  position: relative;
+  padding-left: 20px;
+  font-size: 16.5px;
+  line-height: 1.45;
+}
+.ul li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 8px;
+  height: 8px;
+  background: var(--sea-text);
+}
+.ul b {
+  font-weight: 700;
+}
+.fig {
+  color: var(--gold-text);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* ---------- skills, education, publications ---------- */
+.rows {
+  margin: 14px 0 0;
+  display: grid;
+  gap: 14px;
+}
+.row {
+  display: grid;
+  gap: 6px;
+}
+.row dt {
+  font: 500 12px/1.2 var(--font-mono), monospace;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.row dd {
+  margin: 0;
+  min-width: 0;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.chips span {
+  padding: 6px 10px;
+  background: var(--raise);
+  font-size: 15px;
+  line-height: 1.2;
+}
+.edu {
+  font-size: 17px;
+  line-height: 1.4;
+}
+.edu b {
+  font-weight: 700;
+}
+.edu span {
+  color: var(--muted);
+}
+.edu span::before {
+  content: '\00b7\00a0';
+}
+.pub {
+  display: grid;
+  gap: 2px;
+  font-size: 17px;
+  line-height: 1.4;
+}
+.pub a {
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: var(--sea-text);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+.pub a:hover {
+  color: var(--sea-text);
+}
+.pub a:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+.pub span {
+  font-size: 15px;
+  color: var(--muted);
+}
+.out {
+  margin: 14px 0 0;
+  max-width: 60ch;
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+/* ---------- desktop: date column beside each role ---------- */
+@media (min-width: 1024px) {
+  .intro {
+    display: none;
+  }
+  .h {
+    margin-top: 0;
+    font-size: 52px;
+  }
+  section + section .h {
+    margin-top: 36px;
+  }
+  .job {
+    grid-template-columns: 158px minmax(0, 1fr);
+    gap: 0 20px;
+    padding: 24px 0 26px;
+    align-items: baseline;
+  }
+  .when {
+    flex-wrap: nowrap;
+    white-space: nowrap;
+    font-size: 14px;
+    color: var(--text);
+  }
+  /* square marker before the date, alternating seafoam and gold */
+  .when::before {
+    content: '';
+    flex: none;
+    align-self: center;
+    width: 12px;
+    height: 12px;
+    margin-right: 10px;
+    background: var(--sea);
+  }
+  .job:nth-of-type(even) .when::before {
+    background: var(--gold);
+  }
+  /* "2019 to 2024" reads as 2019–2024; screen readers still hear "to" */
+  .sep {
+    font-size: 0;
+  }
+  .sep::before {
+    content: '\2013';
+    font-size: 14px;
+    color: var(--text);
+  }
+  .to {
+    color: var(--text);
+  }
+  .role {
+    font-size: 32px;
+  }
+  .org {
+    font-size: 17px;
+  }
+  .ul li {
+    font-size: 17px;
+  }
+  .rows {
+    grid-template-columns: 158px minmax(0, 1fr);
+    gap: 14px 20px;
+  }
+  .row {
+    display: contents;
+  }
+  .row dt {
+    padding-top: 9px;
+  }
+  .edu,
+  .pub {
+    padding-top: 4px;
+  }
+}
