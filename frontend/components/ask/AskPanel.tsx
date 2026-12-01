@@ -1,4 +1,4 @@
-// Ask my AI: a pull-up sheet on phones. Opened by the shell's Ask buttons (or anything that calls openChat()).
+// Ask my AI: a pull-up sheet on phones and a side panel on desktop (1024px and up, where the dock shows). Opened by the shell's Ask buttons (or anything that calls openChat()).
 // It is a modal dialog: the page behind is inert, Tab stays inside, Esc / the close button / the drag handle close it,
 // and focus returns to whatever opened it.
 import { FormEvent, KeyboardEvent as ReactKeyboardEvent, PointerEvent as ReactPointerEvent, useCallback, useEffect, useRef, useState } from 'react'
@@ -14,6 +14,7 @@ const GREETING = 'Hi, I’m Eri’s assistant. I’ve read his résumé and post
 const SUGGESTIONS = ['What AI has he shipped?', 'How did biology lead to software?', 'What did he lead at Strateos?']
 
 const DRAG_CLOSE_PX = 90
+const DESKTOP = '(min-width: 1024px)' // same breakpoint as the dock in Shell.module.css
 const FOCUSABLE = 'button:not([disabled]), input:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])'
 
 export default function AskPanel() {
@@ -67,8 +68,10 @@ export default function AskPanel() {
     }
     document.addEventListener('keydown', onKey)
 
-    // Focus the heading, not the input, so the phone keyboard does not cover the sheet on open.
-    const t = window.setTimeout(() => headingRef.current?.focus({ preventScroll: true }), 50)
+    // Desktop: focus the question box so a visitor can type straight away.
+    // Phone: focus the heading instead, so the keyboard does not cover the sheet on open.
+    const desktop = window.matchMedia(DESKTOP).matches
+    const t = window.setTimeout(() => (desktop ? inputRef.current : headingRef.current)?.focus({ preventScroll: true }), 50)
 
     return () => {
       window.clearTimeout(t)

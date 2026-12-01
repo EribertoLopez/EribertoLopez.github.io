@@ -343,3 +343,27 @@
   clip: rect(0 0 0 0);
   white-space: nowrap;
 }
+
+/* ---------- desktop side panel (1024px and up, where the dock shows) ---------- */
+@media (min-width: 1024px) {
+  .panel {
+    left: auto;
+    right: 12px;
+    top: 12px;
+    bottom: 12px;
+    width: 440px;
+    height: auto;
+    border-bottom: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    transform: translateX(110%);
+  }
+  .grip {
+    display: none;
+  }
+  .head {
+    border-top: 0;
+  }
+  .composerWrap {
+    padding-bottom: 14px;
+  }
+}
