@@ -6,36 +6,15 @@
 // Usage: npm run build && npm run verify:share
 //   SHOTS_DIR=dir  also keep the screenshots
 // Needs a Chromium that playwright-core can launch (`npx playwright-core install chromium` if missing).
-import { createServer } from 'node:http'
-import { readFile, stat, mkdir, writeFile } from 'node:fs/promises'
-import { join, extname, dirname } from 'node:path'
-import { fileURLToPath } from 'node:url'
+import { mkdir, writeFile } from 'node:fs/promises'
+import { join } from 'node:path'
 import { chromium } from 'playwright-core'
 import jsQR from 'jsqr'
 import { PNG } from 'pngjs'
+import { serveOut } from './lib/serve-out.mjs'
 import { SITE_URL, buildVCard } from '../lib/contact.ts'
 
-const root = join(dirname(fileURLToPath(import.meta.url)), '..', 'out')
-const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.woff2': 'font/woff2', '.vcf': 'text/vcard', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.json': 'application/json' }
-
-// a static server that mimics the CloudFront rewrite (extensionless path -> .html)
-async function resolve(path) {
-  for (const p of [path, path + '.html', join(path, 'index.html')]) {
-    try {
-      if ((await stat(p)).isFile()) return p
-    } catch {}
-  }
-  return null
-}
-const server = createServer(async (req, res) => {
-  const url = new URL(req.url, 'http://x')
-  const file = await resolve(join(root, decodeURIComponent(url.pathname)))
-  if (!file) return res.writeHead(404).end()
-  res.writeHead(200, { 'content-type': types[extname(file)] || 'application/octet-stream' })
-  res.end(await readFile(file))
-})
-await new Promise((r) => server.listen(0, '127.0.0.1', r))
-const base = `http://127.0.0.1:${server.address().port}`
+const { base, close } = await serveOut()
 
 const expected = { site: SITE_URL, contact: buildVCard() }
 const labels = { site: 'My site', contact: 'Add my contact' }
@@ -82,7 +61,7 @@ for (const [w, h] of [[390, 844], [1440, 900]]) {
   }
 }
 await browser.close()
-server.close()
+close()
 if (failures) {
   console.error(`${failures} QR code(s) did not decode to the expected text.`)
   process.exit(1)
