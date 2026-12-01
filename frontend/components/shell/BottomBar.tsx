@@ -33,7 +33,7 @@ export default function BottomBar({ current, onAsk, onShare }: Props) {
           </button>
         </li>
         <li>
-          <button type="button" className={styles.barItem} onClick={onShare}>
+          <button type="button" className={styles.barItem} onClick={onShare} aria-haspopup="dialog" data-open-share>
             <span className={styles.barIcon}>
               <QrIcon />
             </span>
