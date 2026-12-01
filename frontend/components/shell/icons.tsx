@@ -72,6 +72,33 @@ export const MoonIcon = (p: IconProps) => (
   </svg>
 )
 
+export const CopyIcon = (p: IconProps) => (
+  <svg {...base} strokeLinejoin="miter" {...p}>
+    <path d="M8.5 8.5h11v11h-11z" />
+    <path d="M15.5 8.5V4.5h-11v11h4" />
+  </svg>
+)
+
+export const CheckIcon = (p: IconProps) => (
+  <svg {...base} strokeWidth={2.8} strokeLinecap="square" {...p}>
+    <path d="m5 12.8 4.4 4.4L19 7.6" />
+  </svg>
+)
+
+export const PersonPlusIcon = (p: IconProps) => (
+  <svg {...base} strokeWidth={2.1} strokeLinecap="square" {...p}>
+    <circle cx="9.5" cy="8" r="3.6" />
+    <path d="M3 19.5c.6-3.4 3.3-5.4 6.5-5.4s5.9 2 6.5 5.4M18.5 8v6M15.5 11h6" />
+  </svg>
+)
+
+export const SendIcon = (p: IconProps) => (
+  <svg {...base} strokeWidth={2.1} strokeLinecap="square" {...p}>
+    <path d="M12 15V3.5M7.5 8 12 3.5 16.5 8" />
+    <path d="M5 12.5v8h14v-8" />
+  </svg>
+)
+
 export const CloseIcon = (p: IconProps) => (
   <svg {...base} strokeLinecap="square" {...p}>
     <path d="M5.5 5.5l13 13M18.5 5.5l-13 13" />
