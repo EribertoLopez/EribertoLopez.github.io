@@ -98,3 +98,9 @@ export const SendIcon = (p: IconProps) => (
     <path d="M5 12.5v8h14v-8" />
   </svg>
 )
+
+export const CloseIcon = (p: IconProps) => (
+  <svg {...base} strokeLinecap="square" {...p}>
+    <path d="M5.5 5.5l13 13M18.5 5.5l-13 13" />
+  </svg>
+)

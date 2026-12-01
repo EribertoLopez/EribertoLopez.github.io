@@ -4,7 +4,7 @@
 .scrim {
   position: fixed;
   inset: 0;
-  z-index: 1090; /* above the chat widget (1000) */
+  z-index: 1090; /* above Ask my AI (50/60) and the shell */
   background: var(--scrim);
   opacity: 0;
   pointer-events: none;
