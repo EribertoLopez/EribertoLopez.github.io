@@ -7,15 +7,17 @@ import { firstSentence } from '../../lib/cards'
 import { assertTagged } from '../../lib/writing'
 import type Post from '../../types/post'
 
+const DESCRIPTION = 'Notes on AI agents, build logs, how I work, and the occasional personal post.'
+
 // Latest and AI merge into one Writing view (decision 2026-11-30): one list, one tag per post, newest first.
 export default function WritingIndex({ cards }: { cards: RailCard[] }) {
   return (
-    <View title="Writing">
+    <View title="Writing" description={DESCRIPTION} image="/og/writing.png">
       <div className={railView.screen}>
         <ViewHead
           number="02"
           title="Writing"
-          description="Notes on AI agents, build logs, how I work, and the occasional personal post."
+          description={DESCRIPTION}
           hint={RAIL_HINT}
         />
         <CoverRail cards={cards} label="Articles" />

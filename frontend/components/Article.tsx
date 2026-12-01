@@ -15,13 +15,16 @@ type Props = {
   coverImage?: string
   content: string
   back: { href: string; label: string }
+  /** Link-preview image; defaults to the cover. */
+  ogImage?: string
   children?: ReactNode
 }
 
 /** Post and project page: back link, date and tag, title, lede, cover, then the markdown body. */
-export default function Article({ title, date, tag, lede, coverImage, content, back, children }: Props) {
+export default function Article({ title, date, tag, lede, coverImage, ogImage, content, back, children }: Props) {
+  const image = ogImage || coverImage
   return (
-    <View title={title}>
+    <View title={title} description={lede} image={image} type="article">
       <article className="mx-auto max-w-[46rem]">
         <div className="flex items-center justify-between gap-4">
           <Link

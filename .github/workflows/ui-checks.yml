@@ -1,0 +1,75 @@
+name: UI Checks
+
+# Runs on pull requests into the redesign branches (ROB-156). It does not run on PRs to main;
+# pr-check.yml covers those. Frontend only: no backend or infrastructure install.
+on:
+  pull_request:
+    branches:
+      - 'feature/portfolio-ui-**'
+    paths:
+      - 'frontend/**'
+      - '.github/workflows/ui-checks.yml'
+
+concurrency:
+  group: ui-checks-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: Lint, types, build and browser checks
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install
+        run: npm ci
+
+      - name: Install Chromium for playwright-core
+        run: npx playwright-core install --with-deps chromium
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Typecheck
+        run: npx tsc --noEmit
+
+      - name: Build (static export)
+        run: npm run build
+
+      - name: Token contrast and résumé data
+        run: npm run check:contrast && npm run check:resume
+
+      - name: Views, shell and redirects (390, 1024, 1440; dark and light)
+        run: npm run check:ui
+        env:
+          SHOTS_DIR: ${{ runner.temp }}/shots
+
+      - name: Landing fits one screen
+        run: npm run check:landing
+
+      - name: Share QR codes decode
+        run: npm run verify:share
+
+      - name: Accessibility (axe scan, keyboard focus, reduced motion)
+        run: npm run check:a11y
+
+      - name: Upload screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ui-screenshots
+          path: ${{ runner.temp }}/shots
+          if-no-files-found: ignore
+          retention-days: 14

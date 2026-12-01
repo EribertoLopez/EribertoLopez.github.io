@@ -258,7 +258,8 @@ const processedContent = await processor.process(markdown)
     .toString()
     .replace(/<table>/g, '<div class="table-scroll"><table>')
     .replace(/<\/table>/g, '</table></div>')
-  const withDiagrams = mermaidBlocksToDivs(html)
+  // Code blocks scroll sideways on narrow screens; tabindex lets keyboard users focus and scroll them.
+  const withDiagrams = mermaidBlocksToDivs(html).replace(/<pre>/g, '<pre tabindex="0">')
 
   // Wrap the content in a div with our class and add styles
   return `${styles}<div class="markdown-content">${withDiagrams}</div>`
